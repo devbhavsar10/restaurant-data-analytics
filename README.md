@@ -32,5 +32,5 @@ An independent data analysis and visualization project built using Python to ana
 
 1. **Clone the repository**:
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/restaurant-data-analytics.git](https://github.com/YOUR_USERNAME/restaurant-data-analytics.git)
+   git clone [https://github.com/devbhavsar10/restaurant-data-analytics.git](https://github.com/YOUR_USERNAME/restaurant-data-analytics.git)
    cd restaurant-data-analytics
