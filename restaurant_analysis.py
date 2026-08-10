@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
+# Set visual style
 sns.set_theme(style="whitegrid")
 plt.rcParams.update(
     {
@@ -63,6 +64,8 @@ def load_data():
     ).round(1)
     return df
 
+
+# Load dataset and prepare figure layout
 df = load_data()
 fig, axes = plt.subplots(2, 2, figsize=(16, 12))
 fig.suptitle(
@@ -72,6 +75,7 @@ fig.suptitle(
     y=0.98,
 )
 
+# Panel 1: Rating Distribution
 sns.histplot(
     data=df,
     x="Rating",
@@ -94,6 +98,7 @@ axes[0, 0].set_xlabel("Aggregate Rating (out of 5.0)")
 axes[0, 0].set_ylabel("Number of Outlets")
 axes[0, 0].legend()
 
+# Panel 2: Popular Cuisines
 top_cuisines = df["Cuisine"].value_counts().head(7).reset_index()
 top_cuisines.columns = ["Cuisine", "Count"]
 
@@ -113,6 +118,7 @@ axes[0, 1].set_ylabel("Cuisine Category")
 for index, value in enumerate(top_cuisines["Count"]):
     axes[0, 1].text(value + 1, index, str(value), va="center", fontweight="bold")
 
+# Panel 3: Engagement vs Rating
 sns.scatterplot(
     data=df,
     x="Votes",
@@ -138,6 +144,7 @@ axes[1, 0].set_title(
 axes[1, 0].set_xlabel("Total Votes (Log Scale)")
 axes[1, 0].set_ylabel("Aggregate Rating")
 
+# Panel 4: Chain Performance
 chain_df = (
     df[df["Restaurant_Name"] != "Independent Outlet"]
     .groupby("Restaurant_Name")
@@ -170,5 +177,8 @@ for index, row in chain_df.iterrows():
     )
 
 plt.tight_layout(rect=[0, 0, 1, 0.96])
+
+# Save dashboard as image
 plt.savefig("dashboard.png", dpi=300, bbox_inches="tight")
+print("Dashboard successfully saved as dashboard.png!")
 plt.show()
