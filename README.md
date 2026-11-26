@@ -1,5 +1,4 @@
 # restaurant-data-analytics
-An exploratory data analytics and visualization project analyzing restaurant ratings, cuisine distributions, and customer engagement using Python, Pandas, and Seaborn.
 # 📊 Food & Restaurant Analytics Dashboard
 
 An independent data analysis and visualization project built using Python to analyze trends in customer ratings, cuisine offerings, review engagement, and commercial chain performance.
